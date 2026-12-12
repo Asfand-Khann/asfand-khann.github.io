@@ -78,7 +78,7 @@ section{padding:88px 0}
 .nav-links>a{display:flex;align-items:center;padding:0 11px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border-bottom:4px solid transparent;border-top:4px solid transparent}
 .nav-links>a:hover{border-bottom-color:var(--rule)}
 .nav-links>a[aria-current=page]{border-bottom-color:var(--blue);color:var(--blue)}
-.nav-links>a.nav-demo{align-self:center;justify-content:center;height:auto;min-height:44px;margin:0 0 0 11px;padding:8px 18px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;font-size:12px;letter-spacing:.08em;transition:box-shadow .2s,transform .2s,background .2s}
+.nav-links>a.nav-demo{align-self:center;justify-content:center;height:auto;min-height:44px;margin:0 -5px 0 16px;padding:8px 18px;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;font-size:12px;letter-spacing:.08em;transition:box-shadow .2s,transform .2s,background .2s}
 .nav-links>a.nav-demo:hover{background:#000;border-color:#000;box-shadow:var(--lift);transform:translateY(-1px)}
 .nav-links>a.nav-demo[aria-current=page]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--blue)}
 .nav .btn{min-height:44px;padding:8px 18px;font-size:12px;white-space:nowrap}
