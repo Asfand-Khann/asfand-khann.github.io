@@ -557,3 +557,16 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .mri-txt{padding-right:max(44px,calc(50vw - 600px))}
 .joinband{margin-bottom:0}
 .next a{padding-inline:max(24px,calc(50vw - 596px))}
+/* waitlist band stays rounded */
+.joinband.slab{margin-inline:var(--inset);border-radius:var(--r-lg);margin-bottom:var(--inset)}
+/* how it works: dark band and steps panel edge to edge, square */
+.how.slab{margin-top:0!important}
+.drive{border-radius:0;border-inline:0}
+/* footer link hover: slight grow and a lit box */
+.foot ul a{display:inline-block;padding:3px 9px;margin-left:-9px;border:1px solid transparent;border-radius:6px;transition:transform .2s,border-color .2s,background .2s,color .2s}
+.foot ul a:hover{transform:scale(1.06);border-color:rgba(138,157,255,.7);background:rgba(69,99,255,.14);box-shadow:0 0 14px rgba(69,99,255,.35);color:#fff}
+/* logo flips blue and white on hover */
+.brand img{transition:opacity .15s}
+.brand:hover img[src="logo.png"]{content:url("../logo-flip.png")}
+.brand:hover img[src="logo-light.png"]{content:url("../logo-light-flip.png")}
+.foot a.soc{transition:transform .2s,border-color .2s,box-shadow .2s}.foot a.soc:hover{transform:scale(1.06);border-color:rgba(138,157,255,.8);box-shadow:0 0 14px rgba(69,99,255,.35)}
