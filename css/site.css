@@ -545,3 +545,6 @@ main:focus{outline:none}
 .keys .card:nth-child(n+3)::after{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--rule)}
 @media(max-width:420px){.keys .card:nth-child(even)::before{display:none}.keys .card+.card::after{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--rule)}}
 .steps3{width:max-content;max-width:calc(100% - 64px);align-self:flex-start}
+.tile .art.steps3{padding:4px 8px;margin-top:auto}.tile .art.steps3{margin-bottom:0}
+.tile p+.art.steps3{margin-top:auto}
+.tile .steps3{transform:translateY(0)}
