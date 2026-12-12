@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640">
+  <rect width="900" height="640" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="pad" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#121214"/></radialGradient>
+    <linearGradient id="tail" x1="0" x2="1"><stop offset="0" stop-color="#d8c27a"/><stop offset="1" stop-color="#b89c4a"/></linearGradient>
+  </defs>
+  <ellipse cx="450" cy="560" rx="300" ry="26" fill="#000" opacity=".08"/>
+  <!-- tail -->
+  <path d="M300 300 L640 300 Q660 300 660 320 L660 360 Q660 380 640 380 L300 380 Z" fill="url(#tail)"/>
+  <rect x="330" y="312" width="320" height="18" rx="3" fill="#c9ab5c"/>
+  <rect x="330" y="350" width="320" height="18" rx="3" fill="#c9ab5c"/>
+  <!-- pins -->
+  <rect x="660" y="316" width="90" height="12" rx="3" fill="#cfd3d9" stroke="#9aa0a8"/>
+  <rect x="660" y="352" width="90" height="12" rx="3" fill="#cfd3d9" stroke="#9aa0a8"/>
+  <!-- sensing disc -->
+  <circle cx="250" cy="340" r="150" fill="#1d1d20"/>
+  <circle cx="250" cy="340" r="126" fill="url(#pad)"/>
+  <g stroke="#4a4a50" stroke-width="5" fill="none" opacity=".9">
+    <path d="M150 300 H350 M140 330 H360 M140 360 H360 M150 390 H350 M170 270 H330 M175 420 H325"/>
+  </g>
+  <circle cx="210" cy="295" r="34" fill="#fff" opacity=".06"/>
+  <text x="450" y="560" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="26" letter-spacing="4" fill="#8A8D93" opacity="0">FSR</text>
+</svg>

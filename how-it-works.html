@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>How it works — NeuroGuard</title>
+<meta name="claude:search" content="NeuroGuard page explaining the three steps sense, score and alert, the helmet-to-sideline system and the five severity levels with the rules for pulling a player. Built like a sports news site: bold wide headlines, a game-clock impact box score, black and blue blocks."/>
+<meta name="description" content="How NeuroGuard senses, scores and alerts on every hit, plus the severity levels from Safe to Pull."/>
+<meta name="theme-color" content="#0E0F11"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="How it works — NeuroGuard"/>
+<meta property="og:description" content="How NeuroGuard senses, scores and alerts on every hit, plus the severity levels from Safe to Pull."/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1663563624923-e910b33e109c?auto=format&fit=crop&w=1200&h=630&q=70"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="fonts/druk-wide.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="css/site.css"/>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="NeuroGuard home">
+      <img src="logo-light.png" alt="NeuroGuard" onerror="this.nextElementSibling.hidden=false;this.remove()"/>
+      <span class="wm" hidden>NEURO<span>GUARD</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="science.html">The science</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="specs.html">Specs</a>
+      <a href="demo.html">Live demo</a>
+      <div class="menu-soc"><a class="sic" href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="NeuroGuard on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sic" href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="NeuroGuard on TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg></a><a class="sic" href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="NeuroGuard on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div>
+    </nav>
+    <a href="join.html" class="btn btn-blue">Join the waitlist</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+<div class="ptop">
+  <div class="wrap">
+    <div class="crumb label"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>How it works</span></div>
+    <div class="ptop-in">
+      <h1>How it works</h1>
+      <p class="deck">Three steps, finished before the player is back in the huddle.</p>
+    </div>
+  </div>
+</div>
+
+<section class="how dark">
+  <div class="how-bg ph" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="drive">
+      <div class="play"><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span><div class="label">On contact</div><h3>Sense</h3><p>An inertial measurement unit records linear and rotational acceleration, while force-sensing pads on the front, back, left and right show where the contact landed.</p></div>
+      <div class="play"><span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span><div class="label">On the helmet</div><h3>Score</h3><p>The onboard processor finds the peak of each impact, classifies its severity and adds it to the player's session load, because many medium hits can matter as much as one big one.</p></div>
+      <div class="play"><div class="label">On the sideline</div><h3>Alert</h3><p>Data streams over Bluetooth to the coach dashboard. When a player crosses a threshold, the sideline gets an audible alarm and an on-screen <b>PULL PLAYER</b> alert.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="system" class="white">
+  <div class="wrap">
+    <div class="shead">
+      <h2>The system</h2>
+      <p class="deck">Helmet unit, wireless link and coach app, working as one.</p>
+    </div>
+    <div class="sys">
+      <div class="sys-card"><div class="label">Helmet unit</div><h3>On the player</h3><p>The sensor module in its rear enclosure, wired to four force sensors inside the helmet.</p><ul><li>Motion + force sensing</li><li>On-helmet buzzer alerts</li><li>USB-C rechargeable</li></ul></div>
+      <div class="sys-card"><div class="label">Wireless link</div><h3>To the sideline</h3><p>Bluetooth Low Energy streams every impact to the coach's device as it happens.</p><ul><li>Real-time sync</li><li>Multiple helmets, one device</li><li>~80 yd prototype range</li></ul></div>
+      <div class="sys-card"><div class="label">Coach app</div><h3>In the coach's hand</h3><p>A mobile and desktop dashboard that ranks players by risk and logs every hit.</p><ul><li>PULL / CRITICAL alerts</li><li>Head impact map + hit log</li><li>Runs in any browser</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="scale">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Severity levels</h2>
+      <p class="deck">Every hit is sorted by peak force so coaches can read the situation at a glance.</p>
+    </div>
+    <div class="scale">
+      <div class="lvl" style="--c:#4563ff"><div class="lvl-name">Safe</div><div class="lvl-g num">&lt;60<small>g</small></div><p>Routine contact. Logged, no action needed.</p></div>
+      <div class="lvl" style="--c:#9DA1A8"><div class="lvl-name">Monitor</div><div class="lvl-g num">60+<small>g</small></div><p>Counts toward the player's session load.</p></div>
+      <div class="lvl" style="--c:#FFD23F"><div class="lvl-name">Caution</div><div class="lvl-g num">80+<small>g</small></div><p>A hard hit. Repeated caution hits raise a warning.</p></div>
+      <div class="lvl" style="--c:#FF8A3D"><div class="lvl-name">High risk</div><div class="lvl-g num">100+<small>g</small></div><p>Watch the player closely.</p></div>
+      <div class="lvl" style="--c:#D7262E"><div class="lvl-name">Danger</div><div class="lvl-g num">130+<small>g</small></div><p>Severe impact. Critical alert to the sideline.</p></div>
+    </div>
+    <div class="pull">
+      <div class="pull-tag">PULL<span>Remove from play</span></div>
+      <div class="pull-rules"><div>Any single impact of <b>150g</b> or more</div><div><b>3</b> or more impacts above 100g</div><div><b>7</b> or more impacts above 80g</div><div><b>14</b> or more total impacts in a session</div></div>
+    </div>
+    <p class="small">Thresholds are NeuroGuard's current prototype defaults and will be refined through testing.</p>
+  </div>
+</section>
+<div class="next">
+  <div class="wrap"><a href="science.html"><span><span class="label">Up next</span><b>The science</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
+</div>
+</main>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="m1" href="demo.html">Live demo</a><a class="m2" href="join.html">Join waitlist</a></nav>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="brand"><img src="logo.png" alt="NeuroGuard" style="height:22px" onerror="this.nextElementSibling.hidden=false;this.remove()"/><span class="wm" hidden>NEURO<span>GUARD</span></span></a>
+        <p class="foot-tag">Every hit. Measured. Impact monitoring for football, engineered around head biomechanics.</p>
+        <div class="social">
+          <a class="soc" href="#" data-social="instagram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="soc" href="#" data-social="tiktok" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg>TikTok</a>
+          <a class="soc" href="#" data-social="linkedin" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="science.html">The science</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="hardware.html#features">Features</a></li><li><a href="specs.html">Tech specs</a></li><li><a href="how-it-works.html#scale">Severity scale</a></li><li><a href="demo.html">Live demo</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" id="contactEmail"></a></li><li><a href="join.html">Pilot programs</a></li><li><a href="join.html">Press &amp; partnerships</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>NeuroGuard is an impact-monitoring tool in development. It is not a medical device and does not diagnose, treat or prevent concussion, CTE or any other condition. Any player with a suspected head injury should be removed from play and evaluated by a qualified medical professional.</p>
+      <span>© <span id="yr">2026</span> NeuroGuard</span>
+    </div>
+    <p class="credits">Product and parts photos: NeuroGuard team; XIAO ESP32-S3 image: Seeed Studio via the Zephyr Project docs. Other photos: Tim Mossholder, John Torcasio, Steve DiMatteo and Nathan Shively on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>; MRI image via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
