@@ -581,3 +581,9 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
   .mri-txt{padding-right:max(44px,calc(50vw - 44vw))}
   .next a{padding-inline:max(24px,6vw)}
 }
+/* up next bar rounded and inset; why-every-hit panel back inside the content width */
+.next.slab{margin:0 var(--inset) var(--inset);border-radius:var(--r-lg)}
+.next a{padding-inline:max(24px,4vw)}
+.mri{margin-inline:0;border-radius:var(--r-lg)}
+.mri-txt{padding:44px 44px 40px}
+@media(min-width:1480px){.next a{padding-inline:max(24px,4vw)}.mri-txt{padding-right:44px}}
