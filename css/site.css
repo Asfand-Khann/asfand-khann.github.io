@@ -566,7 +566,7 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .foot ul a{display:inline-block;padding:3px 9px;margin-left:-9px;border:1px solid transparent;border-radius:6px;transition:transform .2s,border-color .2s,background .2s,color .2s}
 .foot ul a:hover{transform:scale(1.06);border-color:rgba(138,157,255,.7);background:rgba(69,99,255,.14);box-shadow:0 0 14px rgba(69,99,255,.35);color:#fff}
 /* logo flips blue and white on hover */
-.brand img{transition:opacity .15s}
-.brand:hover img[src="logo.png"]{content:url("../logo-flip.png")}
-.brand:hover img[src="logo-light.png"]{content:url("../logo-light-flip.png")}
+.brand img{transition:transform .2s ease,filter .2s ease;transform-origin:left center}
+.brand:hover img{transform:scale(1.06);filter:brightness(1.25)}
+.brand:focus-visible{outline:none}
 .foot a.soc{transition:transform .2s,border-color .2s,box-shadow .2s}.foot a.soc:hover{transform:scale(1.06);border-color:rgba(138,157,255,.8);box-shadow:0 0 14px rgba(69,99,255,.35)}
