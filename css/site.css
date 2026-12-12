@@ -501,3 +501,10 @@ main:focus{outline:none}
 @media(max-width:400px){.box-main{grid-template-columns:minmax(0,1fr) 76px}.g-val{font-size:40px}}
 @media(hover:none){.card:hover,.tile:hover,.play:hover,.feats-dark li:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.intro-logo img{clip-path:none}.intro-scan{display:none}.intro-tag{opacity:1}.intro.done{opacity:0}.card:hover,.tile:hover{transform:none}}
+
+/* audience photos toned down, gentle grow on hover */
+.acard .ph{filter:brightness(.82) saturate(.78);transition:filter .3s}
+.acard,.tile,.part{transition:transform .25s ease,box-shadow .25s ease}
+.acard:hover,.tile:hover,.part:hover{transform:scale(1.03);box-shadow:var(--lift)}
+.acard:hover .ph{filter:brightness(.92) saturate(.9)}
+@media(hover:none),(prefers-reduced-motion:reduce){.acard:hover,.tile:hover,.part:hover{transform:none}}
