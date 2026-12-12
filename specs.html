@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tech specs — NeuroGuard</title>
+<meta name="claude:search" content="NeuroGuard tech spec sheet grouped into sensing, processing and connectivity, power, enclosure and fit, and alerts and software. Built like a sports news site: live impact ticker, bold wide headlines, black and blue blocks."/>
+<meta name="description" content="Full specifications for the NeuroGuard prototype: sensing, processing, power, enclosure and software."/>
+<meta name="theme-color" content="#0E0F11"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Tech specs — NeuroGuard"/>
+<meta property="og:description" content="Full specifications for the NeuroGuard prototype: sensing, processing, power, enclosure and software."/>
+<meta property="og:image" content="https://images.unsplash.com/photo-1663563624923-e910b33e109c?auto=format&fit=crop&w=1200&h=630&q=70"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="preload" href="fonts/druk-wide.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="css/site.css"/>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="ticker" aria-label="Sample impact feed">
+  <div class="tk-in">
+    <div class="tk-live"><i></i>Live</div>
+    <div class="tk-list" id="tkList"></div>
+    <div class="tk-note">Simulated feed</div>
+  </div>
+</div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand" aria-label="NeuroGuard home">
+      <img src="logo-light.png" alt="NeuroGuard" onerror="this.nextElementSibling.hidden=false;this.remove()"/>
+      <span class="wm" hidden>NEURO<span>GUARD</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Overview</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="science.html">The science</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="specs.html" aria-current="page">Specs</a>
+      <a href="demo.html">Live demo</a>
+      <div class="menu-soc"><a class="sic" href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="NeuroGuard on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sic" href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="NeuroGuard on TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg></a><a class="sic" href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="NeuroGuard on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div>
+    </nav>
+    <a href="join.html" class="btn btn-blue">Join the waitlist</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+<div class="ptop">
+  <div class="wrap">
+    <div class="crumb label"><a href="index.html">Overview</a><span aria-hidden="true">/</span><span>Tech specs</span></div>
+    <div class="ptop-in">
+      <h1>Tech specs</h1>
+      <p class="deck">Specifications for the current NeuroGuard prototype. Values marked "prototype" will change as the design is refined.</p>
+    </div>
+  </div>
+</div>
+
+<section style="padding-top:56px">
+  <div class="wrap specs">
+    <nav class="spec-nav" aria-label="Spec sections"><a href="#sensing">Sensing<span aria-hidden="true">→</span></a><a href="#processing">Processing and connectivity<span aria-hidden="true">→</span></a><a href="#power">Power<span aria-hidden="true">→</span></a><a href="#fit">Enclosure and fit<span aria-hidden="true">→</span></a><a href="#software">Alerts and software<span aria-hidden="true">→</span></a></nav>
+    <div class="spec-dl">
+        <div class="sgroup" id="sensing">
+          <h3>Sensing</h3><dl>
+          <div class="srow"><dt>Motion sensor</dt><dd>MPU6050 6-axis IMU<small>3-axis accelerometer + 3-axis gyroscope, 16-bit</small></dd></div>
+          <div class="srow"><dt>Force sensors</dt><dd>4 × force sensing resistors (FSR)<small>Front, back, left and right of the helmet</small></dd></div>
+          <div class="srow"><dt>Measures</dt><dd>Impact force, direction, linear acceleration and rotational change</dd></div>
+          <div class="srow"><dt>Calibration</dt><dd>2-point motion-sensor verification<small>Active zeroing with adaptive thresholds</small></dd></div>
+        </dl></div>
+        <div class="sgroup" id="processing">
+          <h3>Processing and connectivity</h3><dl>
+          <div class="srow"><dt>Microcontroller</dt><dd>Seeed Studio XIAO ESP32-S3<small>Dual-core Xtensa LX7, up to 240 MHz</small></dd></div>
+          <div class="srow"><dt>Wireless</dt><dd>Bluetooth Low Energy (BLE)</dd></div>
+          <div class="srow"><dt>Range</dt><dd>80 yd (73.15 m)<small>Prototype, line of sight</small></dd></div>
+          <div class="srow"><dt>Helmets per device</dt><dd>Multiple helmets to one phone or computer</dd></div>
+          <div class="srow"><dt>Data logging</dt><dd>Collision history and pressure data</dd></div>
+          <div class="srow"><dt>Health monitoring</dt><dd>Brownout and power-loss detection</dd></div>
+        </dl></div>
+        <div class="sgroup" id="power">
+          <h3>Power</h3><dl>
+          <div class="srow"><dt>Battery</dt><dd>3.7 V 1000 mAh lithium polymer (LiPo)</dd></div>
+          <div class="srow"><dt>Battery life</dt><dd>About 6 hours</dd></div>
+          <div class="srow"><dt>Charging</dt><dd>USB-C, through the microcontroller<small>Runs on battery once unplugged</small></dd></div>
+        </dl></div>
+        <div class="sgroup" id="fit">
+          <h3>Enclosure and fit</h3><dl>
+          <div class="srow"><dt>Housing</dt><dd>3D-printed PLA</dd></div>
+          <div class="srow"><dt>Mounting</dt><dd>Rear of helmet, ergonomically shaped to the shell</dd></div>
+          <div class="srow"><dt>Serviceability</dt><dd>Detachable main device for maintenance and charging</dd></div>
+          <div class="srow"><dt>Protection</dt><dd>Internal cushioning around the circuitry</dd></div>
+        </dl></div>
+        <div class="sgroup" id="software">
+          <h3>Alerts and software</h3><dl>
+          <div class="srow"><dt>On-helmet alert</dt><dd>Passive buzzer, 3.3 V<small>Different tones by severity</small></dd></div>
+          <div class="srow"><dt>Severity levels</dt><dd>Safe, Monitor, Caution, High risk, Danger<small>Plus a PULL call based on single and cumulative hits</small></dd></div>
+          <div class="srow"><dt>Coach app</dt><dd>Mobile and desktop web app<small>Roster, head map, hit log, game clock, audible alarms</small></dd></div>
+          <div class="srow"><dt>Pricing model</dt><dd>One-time hardware, no seasonal subscription</dd></div>
+        </dl></div>
+        <p class="disclaim"><b>Not a diagnostic tool.</b> NeuroGuard measures and reports head impacts to support coaches and trainers. It does not diagnose concussion or CTE. Any player with a suspected head injury should be removed from play and evaluated by a medical professional.</p>
+    </div>
+  </div>
+</section>
+<div class="next">
+  <div class="wrap"><a href="demo.html"><span><span class="label">Up next</span><b>Live demo</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
+</div>
+</main>
+
+<nav class="mbar" id="mbar" aria-label="Quick actions"><a class="m1" href="demo.html">Live demo</a><a class="m2" href="join.html">Join waitlist</a></nav>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="brand"><img src="logo.png" alt="NeuroGuard" style="height:22px" onerror="this.nextElementSibling.hidden=false;this.remove()"/><span class="wm" hidden>NEURO<span>GUARD</span></span></a>
+        <p class="foot-tag">Every hit. Measured. Impact monitoring for football, engineered around head biomechanics.</p>
+        <div class="social">
+          <a class="soc" href="#" data-social="instagram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="soc" href="#" data-social="tiktok" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg>TikTok</a>
+          <a class="soc" href="#" data-social="linkedin" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="index.html">Overview</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="science.html">The science</a></li><li><a href="hardware.html">Hardware</a></li><li><a href="hardware.html#features">Features</a></li><li><a href="specs.html">Tech specs</a></li><li><a href="how-it-works.html#scale">Severity scale</a></li><li><a href="demo.html">Live demo</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#" id="contactEmail"></a></li><li><a href="join.html">Pilot programs</a></li><li><a href="join.html">Press &amp; partnerships</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p>NeuroGuard is an impact-monitoring tool in development. It is not a medical device and does not diagnose, treat or prevent concussion, CTE or any other condition. Any player with a suspected head injury should be removed from play and evaluated by a qualified medical professional.</p>
+      <span>© <span id="yr">2026</span> NeuroGuard</span>
+    </div>
+    <p class="credits">Product and parts photos: NeuroGuard team; XIAO ESP32-S3 image: Seeed Studio via the Zephyr Project docs. Other photos: Tim Mossholder, John Torcasio, Steve DiMatteo and Nathan Shively on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>; MRI image via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
