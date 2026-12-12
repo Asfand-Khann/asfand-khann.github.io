@@ -39,10 +39,13 @@ menuBtn.addEventListener('click', () => { const o = nav.classList.toggle('open')
 addEventListener('keydown', e => { if (e.key==='Escape' && nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
 document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', closeMenu));
 
-const sevColor = g => g>=130?'#D7262E':g>=100?'#FF8A3D':g>=80?'#FFD23F':g>=60?'#9DA1A8':'#4563ff';
-const sevName = g => g>=130?'Danger':g>=100?'High risk':g>=80?'Caution':g>=60?'Monitor':'Safe';
+/* alert levels, anchored to published football concussion data: Typical <62 g, Caution 62 g, High risk 98 g, Danger 110 g+ */
+const sevColor = g => g>=110?'#D7262E':g>=98?'#FF8A3D':g>=62?'#FFD23F':'#4563ff';
+const sevName = g => g>=110?'Danger':g>=98?'High risk':g>=62?'Caution':'Typical';
+/* rough force estimate: g x 14 lb (head + helmet mass, about 13.9 lb per g), rounded to the nearest 10 lb */
+const lbs = g => (Math.round(g*13.9/10)*10).toLocaleString();
 
-/* live box score (overview) — same thresholds and risk rules as the coach dashboard.
+/* live box score (overview) — hits are scored against the alert levels above.
    A rotating roster: each hit lands on one player, and the bars show that player's own hit history. */
 const box = $('lvBars');
 if (box) {
@@ -52,15 +55,15 @@ if (box) {
   const ROSTER = [['24','Linebacker',3],['55','Defensive tackle',4],['68','Offensive guard',4],['52','Center',3],['90','Defensive end',3],
                   ['32','Running back',3],['44','Fullback',2],['3','Safety',2],['11','Wide receiver',1],['7','Quarterback',1]]
     .map(([num,pos,w]) => ({num,pos,w,hits:[]}));
+  /* most hits are typical (95% of college impacts are under 62.7 g); a few reach the higher levels */
   const randG = () => { const r=Math.random(); let g;
-    if(r<.38)g=8+Math.random()*20;else if(r<.66)g=28+Math.random()*30;else if(r<.84)g=58+Math.random()*24;else if(r<.95)g=82+Math.random()*30;else g=112+Math.random()*30;
+    if(r<.55)g=8+Math.random()*22;else if(r<.85)g=30+Math.random()*32;else if(r<.95)g=62+Math.random()*36;else if(r<.98)g=98+Math.random()*12;else g=110+Math.random()*25;
     return +g.toFixed(1); };
   const risk = hits => { if(!hits.length) return 'SAFE';
-    const max=Math.max(...hits), a100=hits.filter(g=>g>=100).length, a80=hits.filter(g=>g>=80).length;
-    if(max>=150||a100>=3||a80>=7||hits.length>=14) return 'PULL';
-    if(max>=130||a100>=2||a80>=5) return 'CRITICAL';
-    if(max>=100||a80>=2) return 'WARNING'; return 'SAFE'; };
-  const lbs = g => Math.round(g*14).toLocaleString(); /* rough force estimate: g x 14 lb (head + helmet) */
+    const max=Math.max(...hits), hi=hits.filter(g=>g>=98).length, ca=hits.filter(g=>g>=62).length;
+    if(max>=110||hi>=3||ca>=7||hits.length>=14) return 'PULL';
+    if(hi>=2||ca>=5) return 'CRITICAL';
+    if(max>=98||ca>=2) return 'WARNING'; return 'SAFE'; };
   /* earlier hits this game, so every player already has a history */
   ROSTER.forEach(p => { const n = 1 + Math.floor(Math.random()*(2+p.w)); for (let i=0;i<n;i++){ const g=randG(); if (risk([...p.hits,g])!=='PULL') p.hits.push(g); } });
   for (let i=0;i<N;i++){ const b=document.createElement('div'); b.className='bar'; box.appendChild(b); }
@@ -91,7 +94,7 @@ if (box) {
     const recent = p.hits.slice(-N);
     [...box.children].forEach((b,i)=>{ const v=recent[i-(N-recent.length)];
       b.classList.toggle('new', i===N-1);
-      if(v===undefined){b.style.height='3px';b.style.background='#E4E4DF';b.title='';} else {b.style.height=Math.max(6,Math.min(100,v/150*100))+'%';b.style.background=sevColor(v);b.title=v.toFixed(1)+' g · ≈ '+lbs(v)+' lb';} });
+      if(v===undefined){b.style.height='3px';b.style.background='#E4E4DF';b.title='';} else {b.style.height=Math.max(6,Math.min(100,v/140*100))+'%';b.style.background=sevColor(v);b.title=v.toFixed(1)+' g · ≈ '+lbs(v)+' lb';} });
     const r = risk(p.hits), badge = $('lvBadge'); badge.textContent = r; badge.style.background = RC[r]; badge.style.color = r==='WARNING'?ink:'#fff';
     const al = $('lvAlert');
     if (r==='PULL'||r==='CRITICAL') { $('lvAlertTxt').textContent = r==='PULL'?`Pull #${p.num} — remove now`:`Critical — monitor #${p.num} now`; al.style.background=RC[r]; al.style.color=r==='PULL'?'#fff':ink; al.classList.add('show'); }
@@ -107,17 +110,21 @@ const wave = $('wave');
 if (wave) {
   let pulse = null;
   const FONT = 'Montserrat, Arial, sans-serif', DISP = 'Druk Wide, Arial Black, sans-serif';
-  const newPulse = () => { const peak = 55 + Math.random()*75, dur = 9 + Math.random()*7, rot = peak*48 + Math.random()*900; pulse = {peak, dur, rot}; };
+  const newPulse = () => { const peak = 45 + Math.random()*80, dur = 9 + Math.random()*7, rot = peak*48 + Math.random()*900; pulse = {peak, dur, rot}; };
   const drawWave = () => {
     const W = wave.clientWidth, H = wave.clientHeight; if(!W||!H) return;
-    const pad = {l:44,r:14,t:14,b:30}, iw = W-pad.l-pad.r, ih = H-pad.t-pad.b, T = 30, gMax = 150;
+    const pad = {l:44,r:14,t:14,b:30}, iw = W-pad.l-pad.r, ih = H-pad.t-pad.b, T = 30, gMax = 140;
     const x = t => pad.l + t/T*iw, y = g => pad.t + ih - g/gMax*ih;
     const small = W < 520;
     let grid='';
-    [0,50,100,150].forEach(g=>{ grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="${g?'#E4E4DF':'#111214'}" stroke-width="${g?1:2}"/>`;
+    /* shaded alert levels, as in NeuroGuard's threshold chart */
+    [[0,62,'#4563ff',.07,'TYPICAL'],[62,98,'#FFD23F',.28,'CAUTION 62g'],[98,110,'#FF8A3D',.25,'HIGH RISK 98g'],[110,140,'#D7262E',.16,'DANGER 110g+']].forEach(([a,b,c,o,t])=>{
+      grid+=`<rect x="${pad.l}" y="${y(b)}" width="${iw}" height="${y(a)-y(b)}" fill="${c}" opacity="${o}"/>`;
+      if(a) grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(a)}" y2="${y(a)}" stroke="${c}" stroke-dasharray="5 5" stroke-width="1.5"/>`;
+      grid+=`<text x="${W-pad.r-8}" y="${y(b)+(b-a<20?15:17)}" text-anchor="end" font-size="10" font-weight="800" letter-spacing=".8" fill="#3B3E44" font-family="${FONT}">${t}</text>`; });
+    (small?[0,40,80,120]:[0,20,40,60,80,100,120,140]).forEach(g=>{ grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="${g?'rgba(17,18,20,.08)':'#111214'}" stroke-width="${g?1:2}"/>`;
       grid+=`<text x="${pad.l-8}" y="${y(g)+4}" text-anchor="end" font-size="11" fill="#6A6D74" font-family="${FONT}" font-weight="700">${g}g</text>`; });
     (small?[0,10,20,30]:[0,5,10,15,20,25,30]).forEach(t=>{ grid+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6A6D74" font-family="${FONT}" font-weight="700">${t}ms</text>`; });
-    [80,100,130].forEach(g=>{ grid+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(g)}" y2="${y(g)}" stroke="${sevColor(g)}" stroke-dasharray="5 5" stroke-width="1.5"/>`; });
     const t0 = 6, {peak,dur,rot} = pulse; let lin='', rt='';
     for(let i=0;i<=160;i++){ const t=i/160*T;
       let g = (t>t0 && t<t0+dur) ? peak*Math.sin(Math.PI*(t-t0)/dur)**1.6 : 0; g += Math.sin(t*9)*.8+1;
@@ -129,8 +136,8 @@ if (wave) {
       <path d="${rt}" fill="none" stroke="#111214" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="${lin}" fill="none" stroke="#4563ff" stroke-width="3.5" stroke-linejoin="round"/>
       <circle cx="${px}" cy="${py}" r="6" fill="#fff" stroke="#4563ff" stroke-width="3.5"/>
-      <text x="${Math.min(px+12,W-118)}" y="${Math.max(py-10,18)}" font-size="14" font-weight="900" font-family="${DISP}" fill="#111214">PEAK ${peak.toFixed(1)}g</text></svg>`;
-    $('pkLin').innerHTML = peak.toFixed(1)+'<small>g</small>'; $('pkLb').innerHTML = '≈ '+Math.round(peak*14).toLocaleString()+'<small>lb</small>'; $('pkRot').innerHTML = Math.round(rot).toLocaleString()+'<small>rad/s²</small>'; $('pkDur').innerHTML = dur.toFixed(1)+'<small>ms</small>';
+      <text x="${Math.min(px+12,W-(small?118:230))}" y="${Math.max(py-10,18)}" font-size="14" font-weight="900" font-family="${DISP}" fill="#111214">PEAK ${peak.toFixed(1)}g${small?'':' · '+sevName(peak).toUpperCase()}</text></svg>`;
+    $('pkLin').innerHTML = peak.toFixed(1)+'<small>g</small>'; $('pkLb').innerHTML = '≈ '+lbs(peak)+'<small>lb</small>'; $('pkRot').innerHTML = Math.round(rot).toLocaleString()+'<small>rad/s²</small>'; $('pkDur').innerHTML = dur.toFixed(1)+'<small>ms</small>';
   };
   newPulse(); const waveObs = new ResizeObserver(drawWave); waveObs.observe(wave);
   if(!reduce) setInterval(()=>{ newPulse(); drawWave(); }, 4200);
