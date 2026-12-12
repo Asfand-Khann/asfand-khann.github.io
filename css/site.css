@@ -518,3 +518,14 @@ main:focus{outline:none}
 .acard:hover .ph::after{backdrop-filter:brightness(.92) saturate(.9);-webkit-backdrop-filter:brightness(.92) saturate(.9)}
 .acard .t{z-index:2}
 .part-mini{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+
+/* icons sit in circles */
+.ic{border-radius:50%}
+.plist li.il .ic{width:36px;height:36px;background:var(--tint)}.plist li.il .ic svg{width:18px;height:18px}
+/* merged rounded panels with thin dividers */
+.drive,.sys,.scale{gap:1px;border-radius:var(--r-lg);overflow:hidden}
+.drive{background:var(--black-rule);border:1px solid var(--black-rule)}
+.drive .play{border:0;border-radius:0;background:#16181c}
+.sys,.scale{background:var(--rule);border:1px solid var(--rule)}
+.sys .card,.scale .card{border:0;border-radius:0}
+.drive .play:hover,.sys .card:hover,.scale .card:hover{transform:none;box-shadow:none}
