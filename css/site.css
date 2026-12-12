@@ -570,3 +570,14 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .brand:hover img{transform:scale(1.06);filter:brightness(1.25)}
 .brand:focus-visible{outline:none}
 .foot a.soc{transition:transform .2s,border-color .2s,box-shadow .2s}.foot a.soc:hover{transform:scale(1.06);border-color:rgba(138,157,255,.8);box-shadow:0 0 14px rgba(69,99,255,.35)}
+/* large desktops only: use more of the screen (phones and laptops unchanged) */
+@media(min-width:1480px){
+  .wrap{max-width:min(1600px,88vw)}
+  .hero-grid{gap:36px 72px}
+  .showcase{min-height:640px}
+  .split{gap:80px}.photo{min-height:600px}
+  .tiles{gap:22px}.tile{min-height:300px}
+  .aud,.bom,.fgrid{gap:20px}
+  .mri-txt{padding-right:max(44px,calc(50vw - 44vw))}
+  .next a{padding-inline:max(24px,6vw)}
+}
