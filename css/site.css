@@ -598,3 +598,8 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 @media(max-width:960px){.mri .ph{margin:22px 22px 0}}
 @media(min-width:1480px){.next>a{max-width:min(1600px,88vw);padding-inline:max(24px,env(safe-area-inset-left))}}
 .how-bg{opacity:.38}
+/* up next: dark rounded bar, inset from the edges */
+.next.slab,.dark-page .next.slab{background:var(--black);color:#fff;margin:0 var(--inset) var(--inset);border:0;border-radius:var(--r-lg)}
+.next .label,.dark-page .next .label{color:var(--blue-hi)}
+.next>a,.next a{max-width:none;margin:0;padding:36px max(24px,4vw)}
+.dark-page .next.slab{box-shadow:inset 0 0 0 1px var(--black-rule)}
