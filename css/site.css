@@ -529,3 +529,19 @@ main:focus{outline:none}
 .sys,.scale{background:var(--rule);border:1px solid var(--rule)}
 .sys .card,.scale .card{border:0;border-radius:0}
 .drive .play:hover,.sys .card:hover,.scale .card:hover{transform:none;box-shadow:none}
+
+/* sense > score > alert as one pill */
+.steps3{gap:0;display:inline-flex;flex-wrap:nowrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 8px;margin-right:64px}
+.steps3 span{background:none;border:0;padding:6px 10px}
+.steps3 em{display:inline-flex}.steps3 em svg{width:14px;height:14px}
+@media(max-width:520px){.steps3 span{padding:6px 6px;font-size:12px}}
+.art:has(.part-mini+.part-mini){display:flex;gap:10px;align-items:center}
+/* one panel, centred grey lines that don't touch the edges */
+.keys,.metrics{background:#fff;border:1px solid var(--rule);border-radius:var(--r-lg);gap:0;overflow:hidden}
+.keys .card,.metrics .card{border:0;border-radius:0;background:none;position:relative}
+.keys .card:hover,.metrics .card:hover{transform:none;box-shadow:none}
+.metrics .card+.card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:var(--rule)}
+.keys .card:nth-child(even)::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1px;background:var(--rule)}
+.keys .card:nth-child(n+3)::after{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--rule)}
+@media(max-width:420px){.keys .card:nth-child(even)::before{display:none}.keys .card+.card::after{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:var(--rule)}}
+.steps3{width:max-content;max-width:calc(100% - 64px);align-self:flex-start}
