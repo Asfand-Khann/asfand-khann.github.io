@@ -587,3 +587,13 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .mri{margin-inline:0;border-radius:var(--r-lg)}
 .mri-txt{padding:44px 44px 40px}
 @media(min-width:1480px){.next a{padding-inline:max(24px,4vw)}.mri-txt{padding-right:44px}}
+/* up next: no box, just the link */
+.next.slab{background:none;color:var(--ink);margin:0;border-radius:0;border-top:1px solid var(--rule)}
+.next .label{color:var(--blue)}
+.next a{padding-inline:0}
+.next>a{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.dark-page .next.slab{color:#fff;border-color:var(--black-rule)}.dark-page .next .label{color:var(--blue-hi)}
+/* why every hit matters: photo inset with the same space as the text */
+.mri .ph{margin:44px 0 44px 44px;border-radius:var(--r);min-height:280px}
+@media(max-width:960px){.mri .ph{margin:22px 22px 0}}
+@media(min-width:1480px){.next>a{max-width:min(1600px,88vw);padding-inline:max(24px,env(safe-area-inset-left))}}
