@@ -508,3 +508,13 @@ main:focus{outline:none}
 .acard:hover,.tile:hover,.part:hover{transform:scale(1.03);box-shadow:var(--lift)}
 .acard:hover .ph{filter:brightness(.92) saturate(.9)}
 @media(hover:none),(prefers-reduced-motion:reduce){.acard:hover,.tile:hover,.part:hover{transform:none}}
+
+/* problem section: no boxes, plain icons */
+.big-stats div{padding:0 0 4px;border-top:3px solid var(--ink);padding-top:16px}
+.plist li.il>svg{flex:none;width:22px;height:22px;color:var(--blue);margin-top:2px}
+/* audience photos: darken the photo only, not the blue label */
+.acard .ph{filter:none;position:relative}
+.acard .ph::after{content:"";position:absolute;inset:0;backdrop-filter:brightness(.82) saturate(.78);-webkit-backdrop-filter:brightness(.82) saturate(.78);transition:backdrop-filter .3s}
+.acard:hover .ph::after{backdrop-filter:brightness(.92) saturate(.9);-webkit-backdrop-filter:brightness(.92) saturate(.9)}
+.acard .t{z-index:2}
+.part-mini{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
