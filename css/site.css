@@ -597,3 +597,4 @@ footer{border-radius:0;border-top:1px solid var(--black-rule)}
 .mri .ph{margin:44px 0 44px 44px;border-radius:var(--r);min-height:280px}
 @media(max-width:960px){.mri .ph{margin:22px 22px 0}}
 @media(min-width:1480px){.next>a{max-width:min(1600px,88vw);padding-inline:max(24px,env(safe-area-inset-left))}}
+.how-bg{opacity:.38}
