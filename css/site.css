@@ -549,3 +549,11 @@ main:focus{outline:none}
 .tile p+.art.steps3{margin-top:auto}
 .tile .steps3{transform:translateY(0)}
 .metric-top{align-items:center}.metric-top .unit{white-space:nowrap}
+/* full-bleed bands, square edges */
+.slab{margin-inline:0;border-radius:0}
+.next{margin-bottom:0}
+footer{border-radius:0;border-top:1px solid var(--black-rule)}
+.mri{margin-inline:calc(50% - 50vw);border-radius:0}
+.mri-txt{padding-right:max(44px,calc(50vw - 600px))}
+.joinband{margin-bottom:0}
+.next a{padding-inline:max(24px,calc(50vw - 596px))}
