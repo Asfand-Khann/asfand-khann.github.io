@@ -60,7 +60,7 @@ if (box) {
     if(max>=150||a100>=3||a80>=7||hits.length>=14) return 'PULL';
     if(max>=130||a100>=2||a80>=5) return 'CRITICAL';
     if(max>=100||a80>=2) return 'WARNING'; return 'SAFE'; };
-  const txtColor = g => g>=130?'#D7262E':g>=100?'#E0670F':g>=80?'#B07A00':ink;
+  const lbs = g => Math.round(g*14).toLocaleString(); /* rough force estimate: g x 14 lb (head + helmet) */
   /* earlier hits this game, so every player already has a history */
   ROSTER.forEach(p => { const n = 1 + Math.floor(Math.random()*(2+p.w)); for (let i=0;i<n;i++){ const g=randG(); if (risk([...p.hits,g])!=='PULL') p.hits.push(g); } });
   for (let i=0;i<N;i++){ const b=document.createElement('div'); b.className='bar'; box.appendChild(b); }
@@ -83,7 +83,7 @@ if (box) {
     const p = pick(), g = randG(), z = ZONES[Math.floor(Math.random()*4)];
     p.hits.push(g);
     $('lvWho').textContent = `#${p.num} · ${p.pos} · last impact`;
-    $('lvG').innerHTML = g.toFixed(1)+'<small>g</small>'; $('lvG').style.color = txtColor(g);
+    $('lvG').innerHTML = g.toFixed(1)+'<small>g</small>'; $('lvLb').textContent = '≈ '+lbs(g)+' lb of force';
     $('lvRot').textContent = Math.round(g*48+Math.random()*900).toLocaleString();
     $('lvZone').textContent = z; $('lvHits').textContent = p.hits.length;
     ZONES.forEach(n=>{ const el=$('z'+n); el.style.fill = n===z?sevColor(g):'#4563ff'; el.style.opacity = n===z?.95:.15; });
@@ -91,7 +91,7 @@ if (box) {
     const recent = p.hits.slice(-N);
     [...box.children].forEach((b,i)=>{ const v=recent[i-(N-recent.length)];
       b.classList.toggle('new', i===N-1);
-      if(v===undefined){b.style.height='3px';b.style.background='#E4E4DF';b.title='';} else {b.style.height=Math.max(6,Math.min(100,v/150*100))+'%';b.style.background=sevColor(v);b.title=v.toFixed(1)+' g';} });
+      if(v===undefined){b.style.height='3px';b.style.background='#E4E4DF';b.title='';} else {b.style.height=Math.max(6,Math.min(100,v/150*100))+'%';b.style.background=sevColor(v);b.title=v.toFixed(1)+' g · ≈ '+lbs(v)+' lb';} });
     const r = risk(p.hits), badge = $('lvBadge'); badge.textContent = r; badge.style.background = RC[r]; badge.style.color = r==='WARNING'?ink:'#fff';
     const al = $('lvAlert');
     if (r==='PULL'||r==='CRITICAL') { $('lvAlertTxt').textContent = r==='PULL'?`Pull #${p.num} — remove now`:`Critical — monitor #${p.num} now`; al.style.background=RC[r]; al.style.color=r==='PULL'?'#fff':ink; al.classList.add('show'); }
@@ -126,11 +126,11 @@ if (wave) {
     const px = x(t0+dur/2), py = y(peak);
     wave.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Impact waveform peaking at ${peak.toFixed(0)} g">${grid}
       <path d="${lin} L${x(T)} ${y(0)} L${x(0)} ${y(0)}Z" fill="#4563ff" opacity=".12"/>
-      <path d="${rt}" fill="none" stroke="#D7262E" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="${rt}" fill="none" stroke="#111214" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="${lin}" fill="none" stroke="#4563ff" stroke-width="3.5" stroke-linejoin="round"/>
       <circle cx="${px}" cy="${py}" r="6" fill="#fff" stroke="#4563ff" stroke-width="3.5"/>
       <text x="${Math.min(px+12,W-118)}" y="${Math.max(py-10,18)}" font-size="14" font-weight="900" font-family="${DISP}" fill="#111214">PEAK ${peak.toFixed(1)}g</text></svg>`;
-    $('pkLin').textContent = peak.toFixed(1)+' g'; $('pkRot').textContent = Math.round(rot).toLocaleString()+' rad/s²'; $('pkDur').textContent = dur.toFixed(1)+' ms';
+    $('pkLin').innerHTML = peak.toFixed(1)+'<small>g</small>'; $('pkLb').innerHTML = '≈ '+Math.round(peak*14).toLocaleString()+'<small>lb</small>'; $('pkRot').innerHTML = Math.round(rot).toLocaleString()+'<small>rad/s²</small>'; $('pkDur').innerHTML = dur.toFixed(1)+'<small>ms</small>';
   };
   newPulse(); const waveObs = new ResizeObserver(drawWave); waveObs.observe(wave);
   if(!reduce) setInterval(()=>{ newPulse(); drawWave(); }, 4200);

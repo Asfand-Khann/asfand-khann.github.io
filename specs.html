@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Tech specs — NeuroGuard</title>
-<meta name="claude:search" content="NeuroGuard tech spec sheet grouped into sensing, processing and connectivity, power, enclosure and fit, and alerts and software. Built like a sports news site: bold wide headlines, a game-clock impact box score, black and blue blocks."/>
+<meta name="claude:search" content="NeuroGuard tech spec sheet grouped into sensing, processing and connectivity, power, enclosure and fit, and alerts and software. Clean product site with bold wide headlines, rounded cards with icons, and blue and black accent panels."/>
 <meta name="description" content="Full specifications for the NeuroGuard prototype: sensing, processing, power, enclosure and software."/>
 <meta name="theme-color" content="#0E0F11"/>
 <meta property="og:type" content="website"/>
@@ -35,7 +35,7 @@
       <div class="menu-soc"><a class="sic" href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="NeuroGuard on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sic" href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="NeuroGuard on TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg></a><a class="sic" href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="NeuroGuard on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div>
     </nav>
     <a href="join.html" class="btn btn-blue">Join the waitlist</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 <main id="top" tabindex="-1">
@@ -53,36 +53,36 @@
   <div class="wrap specs">
     <nav class="spec-nav" aria-label="Spec sections"><a href="#sensing">Sensing<span aria-hidden="true">→</span></a><a href="#processing">Processing and connectivity<span aria-hidden="true">→</span></a><a href="#power">Power<span aria-hidden="true">→</span></a><a href="#fit">Enclosure and fit<span aria-hidden="true">→</span></a><a href="#software">Alerts and software<span aria-hidden="true">→</span></a></nav>
     <div class="spec-dl">
-        <div class="sgroup" id="sensing">
+        <div class="sgroup card" id="sensing">
           <h3>Sensing</h3><dl>
           <div class="srow"><dt>Motion sensor</dt><dd>MPU6050 6-axis IMU<small>3-axis accelerometer + 3-axis gyroscope, 16-bit</small></dd></div>
           <div class="srow"><dt>Force sensors</dt><dd>4 × force sensing resistors (FSR)<small>Front, back, left and right of the helmet</small></dd></div>
-          <div class="srow"><dt>Measures</dt><dd>Impact force, direction, linear acceleration and rotational change</dd></div>
+          <div class="srow"><dt>Measures</dt><dd>Impact force, direction, linear acceleration and rotational change<small>Linear hits shown in g and as a rough pounds-of-force estimate (g × 14 lb)</small></dd></div>
           <div class="srow"><dt>Calibration</dt><dd>2-point motion-sensor verification<small>Active zeroing with adaptive thresholds</small></dd></div>
         </dl></div>
-        <div class="sgroup" id="processing">
+        <div class="sgroup card" id="processing">
           <h3>Processing and connectivity</h3><dl>
           <div class="srow"><dt>Microcontroller</dt><dd>Seeed Studio XIAO ESP32-S3<small>Dual-core Xtensa LX7, up to 240 MHz</small></dd></div>
-          <div class="srow"><dt>Wireless</dt><dd>Bluetooth Low Energy (BLE)</dd></div>
+          <div class="srow"><dt>Wireless</dt><dd>Bluetooth Low Energy</dd></div>
           <div class="srow"><dt>Range</dt><dd>80 yd (73.15 m)<small>Prototype, line of sight</small></dd></div>
           <div class="srow"><dt>Helmets per device</dt><dd>Multiple helmets to one phone or computer</dd></div>
           <div class="srow"><dt>Data logging</dt><dd>Collision history and pressure data</dd></div>
           <div class="srow"><dt>Health monitoring</dt><dd>Brownout and power-loss detection</dd></div>
         </dl></div>
-        <div class="sgroup" id="power">
+        <div class="sgroup card" id="power">
           <h3>Power</h3><dl>
           <div class="srow"><dt>Battery</dt><dd>3.7 V 1000 mAh lithium polymer (LiPo)</dd></div>
           <div class="srow"><dt>Battery life</dt><dd>About 6 hours</dd></div>
           <div class="srow"><dt>Charging</dt><dd>USB-C, through the microcontroller<small>Runs on battery once unplugged</small></dd></div>
         </dl></div>
-        <div class="sgroup" id="fit">
+        <div class="sgroup card" id="fit">
           <h3>Enclosure and fit</h3><dl>
           <div class="srow"><dt>Housing</dt><dd>3D-printed PLA</dd></div>
           <div class="srow"><dt>Mounting</dt><dd>Rear of helmet, ergonomically shaped to the shell</dd></div>
           <div class="srow"><dt>Serviceability</dt><dd>Detachable main device for maintenance and charging</dd></div>
           <div class="srow"><dt>Protection</dt><dd>Internal cushioning around the circuitry</dd></div>
         </dl></div>
-        <div class="sgroup" id="software">
+        <div class="sgroup card" id="software">
           <h3>Alerts and software</h3><dl>
           <div class="srow"><dt>On-helmet alert</dt><dd>Passive buzzer, 3.3 V<small>Different tones by severity</small></dd></div>
           <div class="srow"><dt>Severity levels</dt><dd>Safe, Monitor, Caution, High risk, Danger<small>Plus a PULL call based on single and cumulative hits</small></dd></div>
@@ -93,8 +93,8 @@
     </div>
   </div>
 </section>
-<div class="next">
-  <div class="wrap"><a href="demo.html"><span><span class="label">Up next</span><b>Live demo</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
+<div class="next slab">
+  <a href="demo.html"><span><span class="label">Up next</span><b>Live demo</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
 </div>
 </main>
 

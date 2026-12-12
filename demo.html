@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Live demo — NeuroGuard</title>
-<meta name="claude:search" content="NeuroGuard live demo page showing the coach dashboard app inside a phone frame, with its main features listed beside it. Built like a sports news site: bold wide headlines, a game-clock impact box score, black and blue blocks."/>
+<meta name="claude:search" content="Dark-themed NeuroGuard live demo page showing the coach dashboard app inside a phone frame, with its main features listed beside it. Clean product site with bold wide headlines, rounded cards with icons, and blue and black accent panels."/>
 <meta name="description" content="Try the real NeuroGuard coach app in your browser."/>
 <meta name="theme-color" content="#0E0F11"/>
 <meta property="og:type" content="website"/>
@@ -17,12 +17,12 @@
 <link rel="preload" href="fonts/montserrat-medium.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="css/site.css"/>
 </head>
-<body>
+<body class="dark-page">
 <a class="skip" href="#top">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="index.html" class="brand" aria-label="NeuroGuard home">
-      <img src="logo-light.png" alt="NeuroGuard" onerror="this.nextElementSibling.hidden=false;this.remove()"/>
+      <img src="logo.png" alt="NeuroGuard" onerror="this.nextElementSibling.hidden=false;this.remove()"/>
       <span class="wm" hidden>NEURO<span>GUARD</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -35,7 +35,7 @@
       <div class="menu-soc"><a class="sic" href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="NeuroGuard on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="sic" href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="NeuroGuard on TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/></svg></a><a class="sic" href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="NeuroGuard on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a></div>
     </nav>
     <a href="join.html" class="btn btn-blue">Join the waitlist</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
 <main id="top" tabindex="-1">
@@ -49,13 +49,15 @@
   </div>
 </div>
 
-<section class="demo dark">
+<section>
   <div class="wrap demo-grid">
     <div>
-      <div class="feat-item"><h3>Roster sorted by risk</h3><p>Players who need attention rise to the top automatically.</p></div>
-      <div class="feat-item"><h3>Head impact map</h3><p>See where each player is getting hit.</p></div>
-      <div class="feat-item"><h3>Audible alarms</h3><p>Distinct sounds for caution, danger and pull.</p></div>
-      <div class="feat-item"><h3>Game clock and hit log</h3><p>Every impact time-stamped by quarter.</p></div>
+      <ul class="feats-dark">
+        <li class="il"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><h3>Roster sorted by risk</h3><p>Players who need attention rise to the top automatically.</p></div></li>
+        <li class="il"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Head impact map</h3><p>See where each player is getting hit.</p></div></li>
+        <li class="il"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span><div><h3>Audible alarms</h3><p>Distinct sounds for caution, danger and pull.</p></div></li>
+        <li class="il"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>Game clock and hit log</h3><p>Every impact time-stamped by quarter.</p></div></li>
+      </ul>
       <div class="demo-row">
         <a class="btn btn-blue" id="demoOpen" href="https://neuroguardmobile.netlify.app/" target="_blank" rel="noopener">Open full screen</a>
         <p>Works best on a phone.</p>
@@ -64,8 +66,8 @@
     <div class="phone"><iframe id="demoFrame" src="https://neuroguardmobile.netlify.app/" title="NeuroGuard coach dashboard, live demo" allow="bluetooth; fullscreen"></iframe></div>
   </div>
 </section>
-<div class="next">
-  <div class="wrap"><a href="join.html"><span><span class="label">Up next</span><b>Join the waitlist</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a></div>
+<div class="next slab">
+  <a href="join.html"><span><span class="label">Up next</span><b>Join the waitlist</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
 </div>
 </main>
 
